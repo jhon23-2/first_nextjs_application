@@ -13,9 +13,9 @@ export const Navbar = async () => {
           <Image
             src="/logo.jpeg"
             alt="Logo"
-            width={120}
+            width={70}
             height={30}
-            className="object-contain"
+            className="object-contain rounded-2xl"
           />
         </Link>
 
@@ -27,8 +27,9 @@ export const Navbar = async () => {
               </Link>
 
               <form
+                className="cursor-pointer"
                 action={async () => {
-                  "use server";
+                  "use server"; // this is required to use server actions
 
                   await signOut({ redirectTo: "/" });
                 }}
@@ -45,7 +46,7 @@ export const Navbar = async () => {
           ) : (
             <form
               action={async () => {
-                "use server";
+                "use server"; // this is required to use server actions
 
                 await signIn("github");
               }}
